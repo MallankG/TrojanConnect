@@ -231,6 +231,16 @@ The table in "What it does" comes from a script that runs these steps against th
 Human think-time is not included in the 4.5 s. It measures the system's part of a chain that today runs
 over email.
 
+## Project layout
+
+| Path | What's in it |
+|---|---|
+| `backend/` | FastAPI app (`main.py`, `app/`), seed `data/`, `scripts/` and `tests/` |
+| `frontend/` | Next.js app |
+| `supabase/` | `migrations/` and `seed.sql` |
+| `docs/` | event pipeline, RSO recognition and agent contract notes |
+| `scripts/replit.sh` | start script used by the Replit deploy |
+
 ## Docs
 
 - [`CONTEXT.md`](CONTEXT.md), [`use-ui-styling.md`](use-ui-styling.md): frontend architecture and design system
