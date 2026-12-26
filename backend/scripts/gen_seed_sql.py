@@ -20,7 +20,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.repositories.memory import load_seed_clubs, resolve_dataset  # noqa: E402
-from app.schemas.student import ClubProfile, StudentPreferences  # noqa: E402
+from app.schemas.student import StudentPreferences  # noqa: E402
 
 SEED_DIR = BACKEND / "app" / "repositories" / "seed"
 REAL_SEED_DIR = SEED_DIR / "real"
