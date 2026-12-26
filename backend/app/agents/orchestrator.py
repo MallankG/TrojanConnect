@@ -16,7 +16,7 @@ from app.schemas.student import (
 )
 from app.security.actor import Actor
 from app.services.interests import submit_club_interest
-from app.tools.student_tools import SubmitInterestArgs, club_summary, execute_tool, summarize_activity
+from app.tools.student_tools import SubmitInterestArgs, execute_tool, summarize_activity
 
 log = logging.getLogger(__name__)
 MAX_TOOL_CALLS_PER_ROUND = 6
