@@ -7,11 +7,26 @@ published pages. Built for a hackathon; it is not an
 official USC product and makes no real reservations. The spec is
 [`TrojanConnect_Final_PRD.md`](TrojanConnect_Final_PRD.md).
 
+Built in Nov 2026 at AI@USC (hosted by HackSC and the USC AI Committee), where it placed in the
+**Top 10 of 90 projects**. Team: Mallank Gogri, Anagha Manchanahalli Suresh, Varun Ghorpade and
+Varna Satyanarayana.
+
+**Stack:** Next.js 16, React 19, TypeScript and Tailwind CSS 4 (frontend); FastAPI in Python (backend);
+Supabase Postgres with `pgvector` (a Postgres add-on for vector search); Google Gemini, with a rule-based
+fallback agent; Playwright; a Slack bot.
+
 > **The rule the whole system follows:** agents understand, prepare, negotiate and recommend.
 > Deterministic backend code enforces policy and permissions. Only an authorised person makes a decision
 > that needs institutional authority.
 
-## The problem, in real numbers
+## Why
+
+Planning one club event at USC means many offices, forms and deadlines, and clubs must also renew their
+recognition every year. Students have about 2,000 clubs to choose from, and few take part in student
+government (about 17% of undergraduates voted in 2025). Trojan Connect puts agents in front of these steps, while people
+keep every real decision.
+
+### The problem, in real numbers
 
 All figures below come from the linked public pages (collected 14 Nov 2026).
 
@@ -196,10 +211,13 @@ Tests: `cd backend && .venv/bin/python -m pytest -q`; `cd frontend && npx tsc --
 Sign-in uses demo identities (`X-Demo-User`, enabled with `ALLOW_DEMO_AUTH`). Their roles are defined
 server-side in `backend/app/security/demo_roles.py`. The backend also accepts Supabase Auth tokens.
 
-## Deploy on Replit
+## Deploy
 
-The repo includes `.replit` and `scripts/replit.sh`. It's published at https://trojan-connect.replit.app (Reserved VM). Replit exposes one port,
-served by Next.js, which forwards `/api/*` and `/mock-engagesc/*` to FastAPI on the same machine.
+**Vercel.** [`vercel.json`](vercel.json) deploys the frontend (`frontend/`) and the FastAPI backend
+(`backend/main.py`) as two services, and sends `/api/*` and `/mock-engagesc/*` to the backend.
+
+**Replit.** The repo also includes `.replit` and `scripts/replit.sh`. Replit exposes one port, served by
+Next.js, which forwards `/api/*` and `/mock-engagesc/*` to FastAPI on the same machine.
 **[REPLIT.md](REPLIT.md)** lists every secret to add (with dummy Slack values) and how to fix Replit's Git
 panel after the first import. It also covers what to check once the app is live.
 
@@ -237,3 +255,18 @@ over email.
 - [`event-planning-integration.md`](event-planning-integration.md), [`docs/event-pipeline.md`](docs/event-pipeline.md): the planning workflow
 - [`docs/rso-recognition.md`](docs/rso-recognition.md): the RSO recognition process, every USC link, sources and where USC's pages disagree
 - [`docs/student-agent-contract.md`](docs/student-agent-contract.md): student and club agent contract
+
+## What I learned
+
+- Streaming chat replies to the browser with Server-Sent Events (the server pushes text as it is written).
+- Keeping agents safe: role and club come from the server session, never from the client or the model,
+  and every write needs a person to confirm it.
+- Fast search over about 2,000 clubs by embedding only the query (turning text into numbers that capture
+  meaning) and letting `pgvector` find the closest stored club vectors.
+- Staying up when the model is down: rate limiting Gemini calls and falling back to a rule-based agent
+  that uses the same tools.
+- Securing a Slack bot with request signatures and replay protection.
+
+## License
+
+MIT License with Claude Restriction. See [LICENSE](LICENSE).
